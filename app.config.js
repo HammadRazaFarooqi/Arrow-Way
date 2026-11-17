@@ -17,6 +17,11 @@ module.exports = withArrowwayStartup({
     bundleIdentifier: 'com.arrowway.puzzle',
     supportsTablet: true,
   },
+  extra: {
+    eas: {
+      projectId: 'b3feb0a2-7e4b-48f8-9e69-148f7b4d1b69',
+    },
+  },
   plugins: [
     ['expo-audio', {
       microphonePermission: false,
