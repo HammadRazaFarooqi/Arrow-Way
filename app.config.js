@@ -11,6 +11,7 @@ module.exports = withArrowwayStartup({
   userInterfaceStyle: 'light',
   android: {
     package: 'com.arrowway.puzzle',
+    versionCode: 1,
   },
   ios: {
     bundleIdentifier: 'com.arrowway.puzzle',

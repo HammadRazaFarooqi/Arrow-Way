@@ -15,6 +15,11 @@
     "level": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/level.ts",
     "check:sdk": "expo install --check",
     "export:android": "expo export --platform android",
+    "build:apk": "eas build --platform android --profile preview",
+    "build:android": "eas build --platform android --profile preview",
+    "build:andriod": "eas build --platform android --profile preview",
+    "build:aab": "eas build --platform android --profile production",
+    "build:local": "eas build --platform android --profile preview --local",
     "specials:build": "node --experimental-strip-types scripts/build-specials.ts",
     "specials:preview": "node --experimental-strip-types scripts/build-specials.ts --preview-batch"
   },
