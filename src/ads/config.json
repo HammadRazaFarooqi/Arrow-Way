@@ -1,0 +1,36 @@
+{
+  "mode": "test",
+  "placements": { "interstitialEveryClears": 2, "minimumBannerWidth": 300 },
+  "test": {
+    "android": {
+      "appId": "ca-app-pub-3940256099942544~3347511713",
+      "banner": "ca-app-pub-3940256099942544/9214589741",
+      "smallBanner": "ca-app-pub-3940256099942544/6300978111",
+      "interstitial": "ca-app-pub-3940256099942544/1033173712",
+      "rewarded": "ca-app-pub-3940256099942544/5224354917"
+    },
+    "ios": {
+      "appId": "ca-app-pub-3940256099942544~1458002511",
+      "banner": "ca-app-pub-3940256099942544/2435281174",
+      "smallBanner": "ca-app-pub-3940256099942544/2934735716",
+      "interstitial": "ca-app-pub-3940256099942544/4411468910",
+      "rewarded": "ca-app-pub-3940256099942544/1712485313"
+    }
+  },
+  "productionPlaceholders": {
+    "android": {
+      "appId": "YOUR_ANDROID_ADMOB_APP_ID",
+      "banner": "YOUR_ANDROID_ADAPTIVE_BANNER_UNIT_ID",
+      "smallBanner": "YOUR_ANDROID_FIXED_BANNER_UNIT_ID",
+      "interstitial": "YOUR_ANDROID_INTERSTITIAL_UNIT_ID",
+      "rewarded": "YOUR_ANDROID_REWARDED_UNIT_ID"
+    },
+    "ios": {
+      "appId": "YOUR_IOS_ADMOB_APP_ID",
+      "banner": "YOUR_IOS_ADAPTIVE_BANNER_UNIT_ID",
+      "smallBanner": "YOUR_IOS_FIXED_BANNER_UNIT_ID",
+      "interstitial": "YOUR_IOS_INTERSTITIAL_UNIT_ID",
+      "rewarded": "YOUR_IOS_REWARDED_UNIT_ID"
+    }
+  }
+}

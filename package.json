@@ -1,0 +1,44 @@
+{
+  "name": "arrow-way",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "expo start --go",
+    "start:dev": "expo start --dev-client",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/*.test.ts",
+    "level": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/level.ts",
+    "check:sdk": "expo install --check",
+    "export:android": "expo export --platform android",
+    "specials:build": "node --experimental-strip-types scripts/build-specials.ts",
+    "specials:preview": "node --experimental-strip-types scripts/build-specials.ts --preview-batch"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "58.0.25",
+    "expo-audio": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.20",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-splash-screen": "~58.0.14",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-google-mobile-ads": "17.4.0",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "~19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native-web": "^0.21.4",
+    "typescript": "~6.0.3"
+  }
+}

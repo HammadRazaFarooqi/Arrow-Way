@@ -1,0 +1,606 @@
+{
+  "releaseReady": true,
+  "count": 100,
+  "reports": [
+    {
+      "id": "special-trophy",
+      "coverage": 0.8964497041420119,
+      "pieces": 52,
+      "fallback": false
+    },
+    {
+      "id": "special-dog",
+      "coverage": 0.9022082018927445,
+      "pieces": 44,
+      "fallback": false
+    },
+    {
+      "id": "special-anchor",
+      "coverage": 0.9528301886792453,
+      "pieces": 30,
+      "fallback": false
+    },
+    {
+      "id": "special-butterfly",
+      "coverage": 0.8830645161290323,
+      "pieces": 80,
+      "fallback": false
+    },
+    {
+      "id": "special-rocket",
+      "coverage": 0.9311594202898551,
+      "pieces": 38,
+      "fallback": false
+    },
+    {
+      "id": "special-fish",
+      "coverage": 0.9285714285714286,
+      "pieces": 44,
+      "fallback": false
+    },
+    {
+      "id": "special-apple",
+      "coverage": 0.9344262295081968,
+      "pieces": 52,
+      "fallback": false
+    },
+    {
+      "id": "special-oak-tree",
+      "coverage": 0.9196428571428571,
+      "pieces": 46,
+      "fallback": false
+    },
+    {
+      "id": "special-giraffe",
+      "coverage": 0.9272727272727272,
+      "pieces": 31,
+      "fallback": false
+    },
+    {
+      "id": "special-key",
+      "coverage": 0.8802083333333334,
+      "pieces": 28,
+      "fallback": false
+    },
+    {
+      "id": "special-cat",
+      "coverage": 0.9335443037974683,
+      "pieces": 46,
+      "fallback": false
+    },
+    {
+      "id": "special-mug",
+      "coverage": 0.9061371841155235,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-elephant",
+      "coverage": 0.9386189258312021,
+      "pieces": 56,
+      "fallback": false
+    },
+    {
+      "id": "special-teapot",
+      "coverage": 0.902834008097166,
+      "pieces": 36,
+      "fallback": false
+    },
+    {
+      "id": "special-lion",
+      "coverage": 0.9476923076923077,
+      "pieces": 47,
+      "fallback": false
+    },
+    {
+      "id": "special-clock",
+      "coverage": 0.8923076923076924,
+      "pieces": 38,
+      "fallback": false
+    },
+    {
+      "id": "special-horse",
+      "coverage": 0.974169741697417,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-scissors",
+      "coverage": 0.8846153846153846,
+      "pieces": 26,
+      "fallback": false
+    },
+    {
+      "id": "special-rabbit",
+      "coverage": 0.9108910891089109,
+      "pieces": 44,
+      "fallback": false
+    },
+    {
+      "id": "special-umbrella",
+      "coverage": 0.9333333333333333,
+      "pieces": 31,
+      "fallback": false
+    },
+    {
+      "id": "special-bear",
+      "coverage": 0.888283378746594,
+      "pieces": 55,
+      "fallback": false
+    },
+    {
+      "id": "special-crown",
+      "coverage": 0.8870967741935484,
+      "pieces": 57,
+      "fallback": false
+    },
+    {
+      "id": "special-turtle",
+      "coverage": 0.9548611111111112,
+      "pieces": 40,
+      "fallback": false
+    },
+    {
+      "id": "special-banana",
+      "coverage": 0.8870967741935484,
+      "pieces": 24,
+      "fallback": false
+    },
+    {
+      "id": "special-frog",
+      "coverage": 0.9197080291970803,
+      "pieces": 59,
+      "fallback": false
+    },
+    {
+      "id": "special-guitar",
+      "coverage": 0.9407407407407408,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-owl",
+      "coverage": 0.8939393939393939,
+      "pieces": 44,
+      "fallback": false
+    },
+    {
+      "id": "special-carrot",
+      "coverage": 0.9010989010989011,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-pine-tree",
+      "coverage": 0.9493670886075949,
+      "pieces": 49,
+      "fallback": false
+    },
+    {
+      "id": "special-cherry",
+      "coverage": 0.9623430962343096,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-camera",
+      "coverage": 0.926829268292683,
+      "pieces": 54,
+      "fallback": false
+    },
+    {
+      "id": "special-penguin",
+      "coverage": 0.9261213720316622,
+      "pieces": 51,
+      "fallback": false
+    },
+    {
+      "id": "special-spider",
+      "coverage": 0.9,
+      "pieces": 66,
+      "fallback": false
+    },
+    {
+      "id": "special-ice-cream-cone",
+      "coverage": 0.8811881188118812,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-mushroom",
+      "coverage": 0.9406528189910979,
+      "pieces": 51,
+      "fallback": false
+    },
+    {
+      "id": "special-palm-tree",
+      "coverage": 0.9487179487179487,
+      "pieces": 31,
+      "fallback": false
+    },
+    {
+      "id": "special-grapes",
+      "coverage": 0.948170731707317,
+      "pieces": 50,
+      "fallback": false
+    },
+    {
+      "id": "special-sword",
+      "coverage": 0.9781021897810219,
+      "pieces": 20,
+      "fallback": false
+    },
+    {
+      "id": "special-dolphin",
+      "coverage": 0.9418604651162791,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-dragonfly",
+      "coverage": 0.8888888888888888,
+      "pieces": 35,
+      "fallback": false
+    },
+    {
+      "id": "special-pizza-slice",
+      "coverage": 0.9476584022038568,
+      "pieces": 54,
+      "fallback": false
+    },
+    {
+      "id": "special-pumpkin",
+      "coverage": 0.9417989417989417,
+      "pieces": 57,
+      "fallback": false
+    },
+    {
+      "id": "special-cactus",
+      "coverage": 0.9295302013422819,
+      "pieces": 46,
+      "fallback": false
+    },
+    {
+      "id": "special-strawberry",
+      "coverage": 0.9690265486725663,
+      "pieces": 33,
+      "fallback": false
+    },
+    {
+      "id": "special-shield",
+      "coverage": 0.9073569482288828,
+      "pieces": 49,
+      "fallback": false
+    },
+    {
+      "id": "special-crab",
+      "coverage": 0.9280742459396751,
+      "pieces": 64,
+      "fallback": false
+    },
+    {
+      "id": "special-ladybug",
+      "coverage": 0.9389920424403183,
+      "pieces": 54,
+      "fallback": false
+    },
+    {
+      "id": "special-burger",
+      "coverage": 0.8930817610062893,
+      "pieces": 47,
+      "fallback": false
+    },
+    {
+      "id": "special-bell-pepper",
+      "coverage": 0.9548192771084337,
+      "pieces": 50,
+      "fallback": false
+    },
+    {
+      "id": "special-sunflower",
+      "coverage": 0.9373219373219374,
+      "pieces": 55,
+      "fallback": false
+    },
+    {
+      "id": "special-pineapple",
+      "coverage": 0.9130434782608695,
+      "pieces": 45,
+      "fallback": false
+    },
+    {
+      "id": "special-bell",
+      "coverage": 0.9176470588235294,
+      "pieces": 50,
+      "fallback": false
+    },
+    {
+      "id": "special-octopus",
+      "coverage": 0.9112554112554112,
+      "pieces": 73,
+      "fallback": false
+    },
+    {
+      "id": "special-bee",
+      "coverage": 0.9627329192546584,
+      "pieces": 46,
+      "fallback": false
+    },
+    {
+      "id": "special-donut",
+      "coverage": 0.9508196721311475,
+      "pieces": 35,
+      "fallback": false
+    },
+    {
+      "id": "special-corn",
+      "coverage": 0.9505703422053232,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-tulip",
+      "coverage": 0.8962655601659751,
+      "pieces": 38,
+      "fallback": false
+    },
+    {
+      "id": "special-watermelon",
+      "coverage": 0.9280575539568345,
+      "pieces": 38,
+      "fallback": false
+    },
+    {
+      "id": "special-whale",
+      "coverage": 0.9277566539923955,
+      "pieces": 36,
+      "fallback": false
+    },
+    {
+      "id": "special-padlock",
+      "coverage": 0.9320987654320988,
+      "pieces": 45,
+      "fallback": false
+    },
+    {
+      "id": "special-car",
+      "coverage": 0.9486486486486486,
+      "pieces": 57,
+      "fallback": false
+    },
+    {
+      "id": "special-ant",
+      "coverage": 0.9482758620689655,
+      "pieces": 50,
+      "fallback": false
+    },
+    {
+      "id": "special-cupcake",
+      "coverage": 0.9393939393939394,
+      "pieces": 60,
+      "fallback": false
+    },
+    {
+      "id": "special-eggplant",
+      "coverage": 0.9266409266409267,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-rose",
+      "coverage": 0.9120879120879121,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-pear",
+      "coverage": 0.9285714285714286,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-hourglass",
+      "coverage": 0.9575596816976127,
+      "pieces": 53,
+      "fallback": false
+    },
+    {
+      "id": "special-duck",
+      "coverage": 0.8963730569948186,
+      "pieces": 24,
+      "fallback": false
+    },
+    {
+      "id": "special-airplane",
+      "coverage": 0.918918918918919,
+      "pieces": 34,
+      "fallback": false
+    },
+    {
+      "id": "special-scorpion",
+      "coverage": 0.8972602739726028,
+      "pieces": 40,
+      "fallback": false
+    },
+    {
+      "id": "special-popsicle",
+      "coverage": 0.9497907949790795,
+      "pieces": 34,
+      "fallback": false
+    },
+    {
+      "id": "special-broccoli",
+      "coverage": 0.9427710843373494,
+      "pieces": 47,
+      "fallback": false
+    },
+    {
+      "id": "special-daisy",
+      "coverage": 0.9090909090909091,
+      "pieces": 38,
+      "fallback": false
+    },
+    {
+      "id": "special-lemon",
+      "coverage": 0.9074889867841409,
+      "pieces": 30,
+      "fallback": false
+    },
+    {
+      "id": "special-candle",
+      "coverage": 0.9020408163265307,
+      "pieces": 33,
+      "fallback": false
+    },
+    {
+      "id": "special-fox",
+      "coverage": 0.9454545454545454,
+      "pieces": 39,
+      "fallback": false
+    },
+    {
+      "id": "special-sailboat",
+      "coverage": 0.9710144927536232,
+      "pieces": 40,
+      "fallback": false
+    },
+    {
+      "id": "special-beetle",
+      "coverage": 0.9141274238227147,
+      "pieces": 66,
+      "fallback": false
+    },
+    {
+      "id": "special-cookie",
+      "coverage": 0.9078498293515358,
+      "pieces": 43,
+      "fallback": false
+    },
+    {
+      "id": "special-onion",
+      "coverage": 0.9341085271317829,
+      "pieces": 35,
+      "fallback": false
+    },
+    {
+      "id": "special-lotus",
+      "coverage": 0.9493670886075949,
+      "pieces": 34,
+      "fallback": false
+    },
+    {
+      "id": "special-avocado",
+      "coverage": 0.8875968992248062,
+      "pieces": 34,
+      "fallback": false
+    },
+    {
+      "id": "special-hammer",
+      "coverage": 0.9396551724137931,
+      "pieces": 34,
+      "fallback": false
+    },
+    {
+      "id": "special-koala",
+      "coverage": 0.8966480446927374,
+      "pieces": 55,
+      "fallback": false
+    },
+    {
+      "id": "special-helicopter",
+      "coverage": 0.9161676646706587,
+      "pieces": 50,
+      "fallback": false
+    },
+    {
+      "id": "special-grasshopper",
+      "coverage": 0.9122807017543859,
+      "pieces": 27,
+      "fallback": false
+    },
+    {
+      "id": "special-hot-dog",
+      "coverage": 0.9323671497584541,
+      "pieces": 27,
+      "fallback": false
+    },
+    {
+      "id": "special-tomato",
+      "coverage": 0.8858131487889274,
+      "pieces": 43,
+      "fallback": false
+    },
+    {
+      "id": "special-clover",
+      "coverage": 0.8854625550660793,
+      "pieces": 29,
+      "fallback": false
+    },
+    {
+      "id": "special-peach",
+      "coverage": 0.9401993355481728,
+      "pieces": 44,
+      "fallback": false
+    },
+    {
+      "id": "special-flashlight",
+      "coverage": 0.9246861924686193,
+      "pieces": 31,
+      "fallback": false
+    },
+    {
+      "id": "special-seal",
+      "coverage": 0.9323308270676691,
+      "pieces": 37,
+      "fallback": false
+    },
+    {
+      "id": "special-train-engine",
+      "coverage": 0.8896551724137931,
+      "pieces": 64,
+      "fallback": false
+    },
+    {
+      "id": "special-mantis",
+      "coverage": 0.903448275862069,
+      "pieces": 20,
+      "fallback": false
+    },
+    {
+      "id": "special-taco",
+      "coverage": 0.9527896995708155,
+      "pieces": 33,
+      "fallback": false
+    },
+    {
+      "id": "special-chili-pepper",
+      "coverage": 0.920863309352518,
+      "pieces": 22,
+      "fallback": false
+    },
+    {
+      "id": "special-bamboo",
+      "coverage": 0.9068825910931174,
+      "pieces": 35,
+      "fallback": false
+    },
+    {
+      "id": "special-orange",
+      "coverage": 0.9011406844106464,
+      "pieces": 33,
+      "fallback": false
+    },
+    {
+      "id": "special-book",
+      "coverage": 0.949874686716792,
+      "pieces": 58,
+      "fallback": false
+    },
+    {
+      "id": "special-kangaroo",
+      "coverage": 0.925,
+      "pieces": 45,
+      "fallback": false
+    }
+  ]
+}
