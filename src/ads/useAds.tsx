@@ -16,10 +16,14 @@ function checkNativeAvailable(): boolean {
   if (!sdkPlatform || config.mode !== 'test') return false;
   if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return false;
   try {
-    return Boolean(
+    const hasModule = Boolean(
       TurboModuleRegistry?.get?.('RNGoogleMobileAdsModule') ||
       NativeModules?.RNGoogleMobileAdsModule
     );
+    if (!hasModule) return false;
+    // Verify that the JS package and any required submodules can evaluate safely
+    require('react-native-google-mobile-ads');
+    return true;
   } catch {
     return false;
   }
@@ -73,50 +77,58 @@ export function useAds(enabled: boolean) {
       const liveSlots: Slots = {};
 
       const connect = async () => {
-        const sdk: NativeAds = require('react-native-google-mobile-ads');
-        initialize ??= sdk.default().initialize().catch((error) => {
-          initialize = undefined;
-          throw error;
-        });
-        await initialize;
-        if (disposed) return;
+        try {
+          const sdk: NativeAds = require('react-native-google-mobile-ads');
+          initialize ??= sdk.default().initialize().catch((error) => {
+            initialize = undefined;
+            throw error;
+          });
+          await initialize;
+          if (disposed) return;
 
-        function makeSlot(format: Format) {
-          const events: Record<string, FullscreenEvent> = {
-            [sdk.AdEventType.LOADED]: 'ready',
-            [sdk.RewardedAdEventType.LOADED]: 'ready',
-            [sdk.AdEventType.OPENED]: 'opened',
-            [sdk.RewardedAdEventType.EARNED_REWARD]: 'earned',
-            [sdk.AdEventType.CLOSED]: 'closed',
-            [sdk.AdEventType.ERROR]: 'error',
-          };
-          const adapt = (instance: Pick<ReturnType<NativeAds['InterstitialAd']['createForAdRequest']>, 'load' | 'show' | 'destroy'>,
-            listen: (receive: (event: { type: string }) => void) => () => void) => createAdSlot({
-            load: () => instance.load(),
-            show: () => instance.show(),
-            listen(notify) {
-              const unsubscribe = listen(({ type }) => {
-                const event = events[type];
-                if (event) notify(event);
-              });
-              return () => {
-                unsubscribe();
-                instance.destroy();
-              };
-            },
-          }, refresh);
-          if (format === 'rewarded') {
-            const rewarded = sdk.RewardedAd.createForAdRequest(unitIds.rewarded, requestOptions);
-            return adapt(rewarded, (receive) => rewarded.addAdEventsListener(receive));
+          function makeSlot(format: Format) {
+            const events: Record<string, FullscreenEvent> = {
+              [sdk.AdEventType.LOADED]: 'ready',
+              [sdk.RewardedAdEventType.LOADED]: 'ready',
+              [sdk.AdEventType.OPENED]: 'opened',
+              [sdk.RewardedAdEventType.EARNED_REWARD]: 'earned',
+              [sdk.AdEventType.CLOSED]: 'closed',
+              [sdk.AdEventType.ERROR]: 'error',
+            };
+            const adapt = (instance: Pick<ReturnType<NativeAds['InterstitialAd']['createForAdRequest']>, 'load' | 'show' | 'destroy'>,
+              listen: (receive: (event: { type: string }) => void) => () => void) => createAdSlot({
+              load: () => instance.load(),
+              show: () => instance.show(),
+              listen(notify) {
+                const unsubscribe = listen(({ type }) => {
+                  const event = events[type];
+                  if (event) notify(event);
+                });
+                return () => {
+                  unsubscribe();
+                  instance.destroy();
+                };
+              },
+            }, refresh);
+            if (format === 'rewarded') {
+              const rewarded = sdk.RewardedAd.createForAdRequest(unitIds.rewarded, requestOptions);
+              return adapt(rewarded, (receive) => rewarded.addAdEventsListener(receive));
+            }
+            const interstitial = sdk.InterstitialAd.createForAdRequest(unitIds.interstitial, requestOptions);
+            return adapt(interstitial, (receive) => interstitial.addAdEventsListener(receive));
           }
-          const interstitial = sdk.InterstitialAd.createForAdRequest(unitIds.interstitial, requestOptions);
-          return adapt(interstitial, (receive) => interstitial.addAdEventsListener(receive));
-        }
 
-        liveSlots.interstitial = makeSlot('interstitial');
-        liveSlots.rewarded = makeSlot('rewarded');
-        setSlots({ ...liveSlots });
-        setNative(sdk);
+          liveSlots.interstitial = makeSlot('interstitial');
+          liveSlots.rewarded = makeSlot('rewarded');
+          setSlots({ ...liveSlots });
+          setNative(sdk);
+        } catch {
+          if (disposed) return;
+          setSlots({
+            interstitial: createSimulatedSlot('interstitial', refresh),
+            rewarded: createSimulatedSlot('rewarded', refresh),
+          });
+        }
       };
 
       void connect().catch(() => {
@@ -162,17 +174,21 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
   const { width } = useWindowDimensions();
   const adaptive = width >= 360;
 
-  if (native && ids && width >= config.placements.minimumBannerWidth) {
-    return (
-      <View style={bannerStyles.slot}>
-        <native.BannerAd
-          key={adaptive ? 'adaptive' : 'fixed'}
-          size={adaptive ? native.BannerAdSize.ANCHORED_ADAPTIVE_BANNER : native.BannerAdSize.BANNER}
-          unitId={adaptive ? ids.banner : ids.smallBanner}
-          requestOptions={requestOptions}
-        />
-      </View>
-    );
+  if (native?.BannerAd && ids && width >= config.placements.minimumBannerWidth) {
+    try {
+      return (
+        <View style={bannerStyles.slot}>
+          <native.BannerAd
+            key={adaptive ? 'adaptive' : 'fixed'}
+            size={adaptive ? native.BannerAdSize.ANCHORED_ADAPTIVE_BANNER : native.BannerAdSize.BANNER}
+            unitId={adaptive ? ids.banner : ids.smallBanner}
+            requestOptions={requestOptions}
+          />
+        </View>
+      );
+    } catch {
+      // Fall through to placeholder banner
+    }
   }
 
   return (

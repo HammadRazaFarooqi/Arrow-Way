@@ -8,10 +8,11 @@ import {
 import type { SpecialBoard } from "./src/specials/build.ts";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { Component, type ErrorInfo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AccessibilityInfo,
   BackHandler,
+  Pressable,
   StatusBar,
   StyleSheet,
   Text,
@@ -69,10 +70,86 @@ type Snapshot = {
   specials: SpecialProgress;
 };
 
+interface ErrorBoundaryProps {
+  children: React.ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  errorMessage: string;
+}
+
+class RootErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false, errorMessage: "" };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, errorMessage: error?.message || "Startup error" };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error("App Root ErrorBoundary caught an exception:", error, errorInfo);
+  }
+
+  retry = () => {
+    this.setState({ hasError: false, errorMessage: "" });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <View style={errorStyles.fallbackContainer}>
+          <Text style={errorStyles.fallbackTitle}>Arrow Way</Text>
+          <Text style={errorStyles.fallbackText}>A startup issue occurred, but your progress is safe.</Text>
+          <Pressable style={errorStyles.fallbackButton} onPress={this.retry}>
+            <Text style={errorStyles.fallbackButtonText}>Tap to Retry</Text>
+          </Pressable>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const errorStyles = StyleSheet.create({
+  fallbackContainer: {
+    flex: 1,
+    backgroundColor: "#0F172A",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 24,
+  },
+  fallbackTitle: {
+    fontSize: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+    marginBottom: 8,
+  },
+  fallbackText: {
+    fontSize: 14,
+    color: "#94A3B8",
+    textAlign: "center",
+    marginBottom: 20,
+    lineHeight: 20,
+  },
+  fallbackButton: {
+    backgroundColor: "#3B82F6",
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  fallbackButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+    fontSize: 14,
+  },
+});
+
 export default function App() {
   return (
     <SafeAreaProvider>
-      <ArrowWay />
+      <RootErrorBoundary>
+        <ArrowWay />
+      </RootErrorBoundary>
     </SafeAreaProvider>
   );
 }
