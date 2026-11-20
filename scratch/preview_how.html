@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { width: 390px; height: 844px; overflow: hidden; background-color: #0F172A; display: flex; justify-content: center; align-items: center; }
+  .phone-frame { width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+.how-screen {
+  width: 100%;
+  height: 100%;
+  background: #F8FAFF;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 20px 24px 20px;
+}
+.header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.back-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.header-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.cards-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+}
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 3px;
+}
+.card-body {
+  font-size: 13px;
+  color: #64748B;
+  line-height: 18px;
+}
+.play-btn-box {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+.play-btn {
+  width: 100%;
+  max-width: 320px;
+  background: #007AFF;
+  border-radius: 28px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25);
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="how-screen">
+      <div class="header-row">
+        <div class="back-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <path d="M 15 19 L 8 12 L 15 5" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </div>
+        <div class="header-title">How to Play</div>
+        <div style="width: 44px;"></div>
+      </div>
+
+      <div class="cards-scroll">
+        <div class="card">
+          <div class="badge" style="background: #E0F2FE; color: #007AFF;">1</div>
+          <div class="card-content">
+            <div class="card-title">Tap to Free Arrows</div>
+            <div class="card-body">Tap an arrow to send it gliding in the direction of its pointed tip. Clear all arrows to win!</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge" style="background: #FEF3C7; color: #D97706;">2</div>
+          <div class="card-content">
+            <div class="card-title">Follow the Bends</div>
+            <div class="card-body">Arrows can have straight paths, L-bends, or U-turns. Follow the body from tail to head to verify its exit.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge" style="background: #FEE2E2; color: #EF4444;">❤</div>
+          <div class="card-content">
+            <div class="card-title">Avoid Collisions</div>
+            <div class="card-body">You have 3 lives. Colliding with another arrow costs 1 life. Free outer blocking arrows first!</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge" style="background: #FEF9C3; color: #CA8A04;">💡</div>
+          <div class="card-content">
+            <div class="card-title">Use Free Hints</div>
+            <div class="card-body">Stuck? Tap the lightbulb icon anytime to highlight an arrow that is ready to escape safely.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge" style="background: #EDE9FE; color: #7C3AED;">★</div>
+          <div class="card-content">
+            <div class="card-title">Daily Missions &amp; Specials</div>
+            <div class="card-body">Enjoy a fresh challenge every morning, and discover over 100 custom shape levels in Specials!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-btn-box">
+        <div class="play-btn">Got It — Let's Play!</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

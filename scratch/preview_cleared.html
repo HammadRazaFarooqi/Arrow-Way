@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { width: 390px; height: 844px; overflow: hidden; background-color: #0F172A; display: flex; justify-content: center; align-items: center; }
+  .phone-frame { width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+.clear-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 24px 32px 24px;
+}
+.sunburst-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+}
+.celebration-layer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.content-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.clear-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFFFFF;
+  text-align: center;
+  margin-top: 12px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.clear-subtitle {
+  font-size: 15px;
+  color: #E0F2FE;
+  margin-top: 4px;
+  font-weight: 600;
+  text-align: center;
+}
+.card-wrapper {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}
+.action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.next-btn {
+  width: 85%;
+  max-width: 300px;
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.next-btn-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #007AFF;
+}
+.next-btn-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #007AFF;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.main-link {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  padding: 6px 12px;
+  cursor: pointer;
+  opacity: 0.95;
+}
+</style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="clear-screen">
+      <!-- Sunburst Radiant Background -->
+      <svg class="sunburst-bg" width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0084FF" />
+            <stop offset="100%" stop-color="#0284C7" />
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#skyGrad)" />
+        <path d="M 195 300 L 895.0 300.0 L 881.5 436.6 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 841.7 567.9 L 777.0 688.9 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 690.0 795.0 L 583.9 882.0 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 462.9 946.7 L 331.6 986.5 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 195.0 1000.0 L 58.4 986.5 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -72.9 946.7 L -193.9 882.0 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -300.0 795.0 L -387.0 688.9 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -451.7 567.9 L -491.5 436.6 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -505.0 300.0 L -491.5 163.4 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -451.7 32.1 L -387.0 -88.9 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -300.0 -195.0 L -193.9 -282.0 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L -72.9 -346.7 L 58.4 -386.5 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 195.0 -400.0 L 331.6 -386.5 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 462.9 -346.7 L 583.9 -282.0 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 690.0 -195.0 L 777.0 -88.9 Z" fill="#FFFFFF" opacity="0.08" /><path d="M 195 300 L 841.7 32.1 L 881.5 163.4 Z" fill="#FFFFFF" opacity="0.08" />
+      </svg>
+
+      <!-- Celebratory Particles & Arrow Confetti Burst -->
+      <svg class="celebration-layer" width="390" height="844" viewBox="0 0 390 844">
+        <g transform="translate(302.80732356253657, 297.7892307554004) rotate(0)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#FFFFFF" opacity="0.9" />
+              </g><g transform="translate(339.9951116002002, 350.4454047712679) rotate(53)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#38BDF8" opacity="0.92" />
+              </g><circle cx="353.69191155878946" cy="425.985426454648" r="4.5" fill="#FBBF24" opacity="0.9" /><g transform="translate(398.8936055208157, 424.71918368338777) rotate(159)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#34D399" opacity="0.9" />
+              </g><g transform="translate(287.6565299434635, 411.1677733544734) rotate(212)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#F43F5E" opacity="0.92" />
+              </g><circle cx="328.6412235050532" cy="426.23733661210764" r="4.5" fill="#A78BFA" opacity="0.9" /><g transform="translate(305.48352794073026, 505.1790571804593) rotate(318)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#60A5FA" opacity="0.9" />
+              </g><g transform="translate(245.60877250361472, 576.2588620048043) rotate(11)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#FFFFFF" opacity="0.92" />
+              </g><circle cx="244.7914929386503" cy="463.3186771082948" r="4.5" fill="#38BDF8" opacity="0.9" /><g transform="translate(191.82940747681457, 515.6511030912554) rotate(117)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#FBBF24" opacity="0.9" />
+              </g><g transform="translate(220.75265391356507, 557.7732444022135) rotate(170)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#34D399" opacity="0.92" />
+              </g><circle cx="163.8233431331185" cy="445.7924052028664" r="4.5" fill="#F43F5E" opacity="0.9" /><g transform="translate(100.59760920093385, 463.3908544236687) rotate(276)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#A78BFA" opacity="0.9" />
+              </g><g transform="translate(102.41166035514061, 514.2980122303942) rotate(329)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#60A5FA" opacity="0.92" />
+              </g><circle cx="17.131219662308013" cy="500.63505930432336" r="4.5" fill="#FFFFFF" opacity="0.9" /><g transform="translate(100.54917356679944, 435.91122554598076) rotate(75)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#38BDF8" opacity="0.9" />
+              </g><g transform="translate(34.93577728041902, 419.1224255327474) rotate(128)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#FBBF24" opacity="0.92" />
+              </g><circle cx="-22.132300896908504" cy="367.6477088503809" r="4.5" fill="#34D399" opacity="0.9" /><g transform="translate(73.40980280427195, 355.5427593566876) rotate(234)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#F43F5E" opacity="0.9" />
+              </g><g transform="translate(32.81432105968179, 312.83429594370983) rotate(287)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#A78BFA" opacity="0.92" />
+              </g><circle cx="-4.879928848898686" cy="342.6435023625944" r="4.5" fill="#60A5FA" opacity="0.9" /><g transform="translate(-29.158686283050372, 265.3676543699185) rotate(33)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#FFFFFF" opacity="0.9" />
+              </g><g transform="translate(84.49631814079481, 233.38370413071956) rotate(86)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#38BDF8" opacity="0.92" />
+              </g><circle cx="41.780414403448276" cy="235.9639763966177" r="4.5" fill="#FBBF24" opacity="0.9" /><g transform="translate(64.10230261931767, 164.60188723927325) rotate(192)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#34D399" opacity="0.9" />
+              </g><g transform="translate(107.2043858014885, 233.34429596138025) rotate(245)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#F43F5E" opacity="0.92" />
+              </g><circle cx="129.9253412062189" cy="180.57329251045218" r="4.5" fill="#A78BFA" opacity="0.9" /><g transform="translate(185.4475981821747, 136.76511379481974) rotate(351)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#60A5FA" opacity="0.9" />
+              </g><g transform="translate(152.12842228049843, 110.06953290277835) rotate(44)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#FFFFFF" opacity="0.92" />
+              </g><circle cx="220.9772695503759" cy="184.91501358092077" r="4.5" fill="#38BDF8" opacity="0.9" /><g transform="translate(203.64036345330925, 152.3503541862691) rotate(150)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#FBBF24" opacity="0.9" />
+              </g><g transform="translate(282.1679071496944, 140.02718811585254) rotate(203)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#34D399" opacity="0.92" />
+              </g><circle cx="282.0932492849234" cy="233.87754159368916" r="4.5" fill="#F43F5E" opacity="0.9" /><g transform="translate(291.67215265270573, 200.00414608038065) rotate(309)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#A78BFA" opacity="0.9" />
+              </g><g transform="translate(362.6103754039626, 229.9495432404988) rotate(2)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#60A5FA" opacity="0.92" />
+              </g><circle cx="375.33586970078613" cy="191.28590604666024" r="4.5" fill="#FFFFFF" opacity="0.9" /><g transform="translate(329.30604832149015, 279.2498182300778) rotate(108)">
+                <path d="M -6 7 L 0 -7 L 6 7 L 0 3 Z" fill="#38BDF8" opacity="0.9" />
+              </g><g transform="translate(373.8925363197643, 338.165934614522) rotate(161)">
+                <rect x="-3" y="-7" width="6" height="14" rx="2" fill="#FBBF24" opacity="0.92" />
+              </g>
+      </svg>
+
+      <!-- Main Content -->
+      <div class="content-layer">
+        <div>
+          <div class="clear-title">Level Completed!</div>
+          <div class="clear-subtitle">Revealed: Butterfly • Solved in 24 Moves</div>
+        </div>
+
+        <!-- Solved Puzzle Card -->
+        <div class="card-wrapper">
+          <svg width="220" height="220" viewBox="0 0 220 220">
+            <rect width="220" height="220" rx="16" fill="#F8FAFC" />
+            <!-- L-shaped Arrow 1 (Blue) -->
+            <path d="M 50 170 L 50 70 L 150 70" stroke="#007AFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <polygon points="166,70 148,60 148,80" fill="#007AFF" />
+
+            <!-- U-bend Arrow 2 (Navy) -->
+            <path d="M 170 170 L 170 110 L 110 110 L 110 150" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <polygon points="110,166 100,148 120,148" fill="#0F172A" />
+
+            <!-- Straight Exit Arrow 3 (Emerald) -->
+            <path d="M 70 130 L 140 130" stroke="#10B981" stroke-width="8" stroke-linecap="round" fill="none" />
+            <polygon points="156,130 138,120 138,140" fill="#10B981" />
+          </svg>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-area">
+          <div class="next-btn">
+            <div class="next-btn-title">Next Game</div>
+            <div class="next-btn-sub">Level 11</div>
+          </div>
+          <div class="main-link">Main Menu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
