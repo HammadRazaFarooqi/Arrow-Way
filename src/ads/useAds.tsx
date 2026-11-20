@@ -172,17 +172,18 @@ export function wantsInterstitial(level: number) {
 
 export function MenuBanner({ native }: { native: NativeAds | null }) {
   const { width } = useWindowDimensions();
-  const adaptive = width >= 360;
+  const [adFailed, setAdFailed] = useState(false);
+  const unitId = ids?.banner ?? ids?.smallBanner;
 
-  if (native?.BannerAd && ids && width >= config.placements.minimumBannerWidth) {
+  if (native?.BannerAd && unitId && width >= config.placements.minimumBannerWidth && !adFailed) {
     try {
       return (
         <View style={bannerStyles.slot}>
           <native.BannerAd
-            key={adaptive ? 'adaptive' : 'fixed'}
-            size={adaptive ? native.BannerAdSize.ANCHORED_ADAPTIVE_BANNER : native.BannerAdSize.BANNER}
-            unitId={adaptive ? ids.banner : ids.smallBanner}
+            size={native.BannerAdSize.BANNER}
+            unitId={unitId}
             requestOptions={requestOptions}
+            onAdFailedToLoad={() => setAdFailed(true)}
           />
         </View>
       );
@@ -208,11 +209,10 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
 
 const bannerStyles = StyleSheet.create({
   slot: {
-    minHeight: 50,
+    height: 50,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 2,
   },
   testBannerBox: {
     width: 320,

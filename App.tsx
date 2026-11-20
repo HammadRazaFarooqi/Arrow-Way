@@ -49,6 +49,7 @@ import {
   FailedSheet,
   GameBottomTools,
   GameHeader,
+  HowToPlayScreen,
   LevelCompletedScreen,
   MainMenu,
   PauseSheet,
@@ -60,7 +61,7 @@ import { getTheme, type } from "./src/ui/theme";
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-type Page = "home" | "playing" | "cleared" | "settings" | "specials";
+type Page = "home" | "playing" | "cleared" | "settings" | "specials" | "howToPlay";
 type Snapshot = {
   board: Level;
   progress: Progress;
@@ -188,9 +189,7 @@ function ArrowWay() {
 
   const [page, setPage] = useState<Page>("home");
   const pageRef = useRef<Page>("home");
-  const [activeTab, setActiveTab] = useState<"main" | "daily" | "settings">(
-    "main",
-  );
+  const prevPageRef = useRef<Page>("home");
 
   const [escapingList, setEscapingList] = useState<PendingMove[]>([]);
   const escapingMoves = useRef<Map<number, PendingMove>>(new Map());
@@ -254,6 +253,9 @@ function ArrowWay() {
   }, []);
 
   function go(destination: Page) {
+    if (pageRef.current !== destination) {
+      prevPageRef.current = pageRef.current;
+    }
     if (destination !== "playing") {
       escapingMoves.current.clear();
       setEscapingList([]);
@@ -638,14 +640,17 @@ function ArrowWay() {
       setFailedOpen(false);
       return true;
     }
+    if (pageRef.current === "settings") {
+      go(prevPageRef.current === "playing" ? "playing" : "home");
+      return true;
+    }
     if (
       pageRef.current === "playing" ||
-      pageRef.current === "settings" ||
       pageRef.current === "cleared" ||
-      pageRef.current === "specials"
+      pageRef.current === "specials" ||
+      pageRef.current === "howToPlay"
     ) {
       go("home");
-      setActiveTab("main");
       return true;
     }
     return false;
@@ -690,7 +695,7 @@ function ArrowWay() {
         barStyle={page === "cleared" ? "light-content" : "dark-content"}
       />
 
-      {/* Main Menu Screen (Image 2) */}
+      {/* Main Menu Screen */}
       {page === "home" && (
         <MainMenu
           progress={data.regular.progress}
@@ -700,19 +705,20 @@ function ArrowWay() {
           }
           ads={ads.native}
           theme={theme}
-          activeTab={activeTab}
-          onTabChange={(tab) => {
-            setActiveTab(tab);
-            if (tab === "settings") go("settings");
-            if (tab === "daily") handleDailyPlay();
-          }}
           onPlay={playRegular}
-          onSpecials={() => go("specials")}
           onDailyPlay={handleDailyPlay}
-          onOpenSettings={() => {
-            setActiveTab("settings");
-            go("settings");
-          }}
+          onHowToPlay={() => go("howToPlay")}
+          onSpecials={() => go("specials")}
+          onOpenSettings={() => go("settings")}
+        />
+      )}
+
+      {/* How to Play Screen */}
+      {page === "howToPlay" && (
+        <HowToPlayScreen
+          theme={theme}
+          onBack={() => go("home")}
+          onPlay={playRegular}
         />
       )}
 
@@ -724,14 +730,14 @@ function ArrowWay() {
           onBack={() => go("home")}
         />
       )}
+
       {/* Settings Screen */}
       {page === "settings" && (
         <SettingsScreen
           settings={settings}
           theme={theme}
           onBack={() => {
-            setActiveTab("main");
-            go("home");
+            go(prevPageRef.current === "playing" ? "playing" : "home");
           }}
           onChange={handleSettingChange}
         />
@@ -749,11 +755,9 @@ function ArrowWay() {
             progressRatio={progressRatio}
             theme={theme}
             onBack={() => {
-              setActiveTab("main");
               go("home");
             }}
             onSettings={() => {
-              setActiveTab("settings");
               go("settings");
             }}
           />
@@ -794,16 +798,15 @@ function ArrowWay() {
           boardSize={data.board.size}
           shapeName={data.mode === "daily" ? undefined : data.board.shapeName}
           theme={theme}
+          reduceMotion={reduced}
           onNext={() => {
             if (data.mode === "daily") {
-              setActiveTab("main");
               go("home");
             } else {
               nextLevel();
             }
           }}
           onMenu={() => {
-            setActiveTab("main");
             go("home");
           }}
         />
@@ -816,7 +819,6 @@ function ArrowWay() {
         resume={() => setPauseOpen(false)}
         restart={restartLevel}
         menu={() => {
-          setActiveTab("main");
           go("home");
         }}
       />
@@ -831,7 +833,6 @@ function ArrowWay() {
         onRetry={restartLevel}
         onRevive={handleRevive}
         onMenu={() => {
-          setActiveTab("main");
           go("home");
         }}
       />

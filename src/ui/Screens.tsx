@@ -30,8 +30,10 @@ import {
   BackChevronIcon,
   BulbIcon,
   CalendarCardIcon,
+  CalendarHeaderIcon,
   CalendarTabIcon,
   HeartIcon,
+  HelpIcon,
   HomeTabIcon,
   Icon,
   InterlockingAppIcon,
@@ -41,7 +43,11 @@ import {
   SunburstBackground,
   type IconName,
 } from "./Icons";
+import { CelebrationOverlay } from "./CelebrationOverlay";
+import { HowToPlayScreen } from "./HowToPlayScreen";
 import { color, palette, type } from "./theme";
+
+export { HowToPlayScreen };
 
 type NativeAds = ReturnType<typeof useAds>["native"];
 type ThemeColors = typeof palette.classic;
@@ -53,17 +59,16 @@ import { ArrowwayLoadingScreen } from "./ArrowwayLoadingScreen";
 export { ArrowwayLoadingScreen as Loading };
 
 // ==========================================
-// MAIN MENU (Matching Image 2)
+// MAIN MENU (Updated Header & Layout)
 // ==========================================
 export function MainMenu({
   progress,
   untouched,
   ads,
   theme,
-  activeTab,
-  onTabChange,
   onPlay,
   onDailyPlay,
+  onHowToPlay,
   onSpecials,
   onOpenSettings,
 }: {
@@ -71,69 +76,65 @@ export function MainMenu({
   untouched: boolean;
   ads: NativeAds;
   theme: ThemeColors;
-  activeTab: "main" | "daily" | "settings";
-  onTabChange(tab: "main" | "daily" | "settings"): void;
   onPlay(): void;
   onDailyPlay(): void;
+  onHowToPlay(): void;
   onSpecials(): void;
   onOpenSettings(): void;
 }) {
-  const todayFormatted = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-  }).format(new Date());
-
   return (
     <View style={[styles.menuRoot, { backgroundColor: theme.background }]}>
+      {/* Top Header: [Daily Mission] [How to Play] on Left, [Settings] on Right */}
+      <View style={styles.homeHeaderRow}>
+        <View style={styles.homeHeaderLeft}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Daily Mission"
+            onPress={onDailyPlay}
+            style={({ pressed }) => [
+              styles.headerActionBtn,
+              { backgroundColor: theme.card, borderColor: theme.border },
+              pressed && styles.pressed,
+            ]}
+          >
+            <CalendarHeaderIcon size={22} tint={theme.accent} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="How to Play"
+            onPress={onHowToPlay}
+            style={({ pressed }) => [
+              styles.headerActionBtn,
+              { backgroundColor: theme.card, borderColor: theme.border },
+              pressed && styles.pressed,
+            ]}
+          >
+            <HelpIcon size={22} tint={theme.accent} />
+          </Pressable>
+        </View>
+
+        <View style={styles.homeHeaderRight}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Settings"
+            onPress={onOpenSettings}
+            style={({ pressed }) => [
+              styles.headerActionBtn,
+              { backgroundColor: theme.card, borderColor: theme.border },
+              pressed && styles.pressed,
+            ]}
+          >
+            <SettingsGearIcon size={22} tint={theme.accent} />
+          </Pressable>
+        </View>
+      </View>
+
       <ScrollView
         contentContainerStyle={styles.menuScroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* Top: Compact Daily Challenge Gradient Card */}
-        <View style={styles.dailyCardContainer}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Play Daily Challenge"
-            onPress={onDailyPlay}
-            style={({ pressed }) => [
-              styles.dailyCard,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-              <Defs>
-                <LinearGradient id="blueCardGrad" x1="0" y1="0" x2="1" y2="0">
-                  <Stop offset="0%" stopColor="#38BDF8" />
-                  <Stop offset="100%" stopColor="#2563EB" />
-                </LinearGradient>
-              </Defs>
-              <Rect
-                width="100%"
-                height="100%"
-                rx="18"
-                fill="url(#blueCardGrad)"
-              />
-            </Svg>
-
-            <View style={styles.dailyCardRow}>
-              <View style={styles.dailyCardLeft}>
-                <View style={styles.dailyIconBadge}>
-                  <CalendarCardIcon size={24} />
-                </View>
-                <View>
-                  <Text style={styles.dailyCardTag}>DAILY CHALLENGE</Text>
-                  <Text style={styles.dailyCardDate}>{todayFormatted}</Text>
-                </View>
-              </View>
-
-              <View style={styles.dailyPlayBtn}>
-                <Text style={styles.dailyPlayBtnText}>Play</Text>
-              </View>
-            </View>
-          </Pressable>
-        </View>
-
-        {/* Center: App Icon (Transparent Background) & Title */}
+        {/* Center: App Icon & Title */}
         <View style={styles.titleContainer}>
           <Image
             source={appIconMark}
@@ -141,6 +142,12 @@ export function MainMenu({
             resizeMode="contain"
             accessibilityLabel="Arrow Way App Icon"
           />
+          <Text style={[styles.mainGameTitle, { color: theme.textPrimary }]}>
+            Arrow Way
+          </Text>
+          <Text style={[styles.mainGameSubtitle, { color: theme.textSecondary }]}>
+            Clear the path, free every arrow
+          </Text>
         </View>
 
         {/* Action Buttons: New Game / Continue & Specials */}
@@ -180,75 +187,7 @@ export function MainMenu({
         </View>
       </ScrollView>
 
-      {/* Bottom Navigation Tab Bar (Main, Daily, Settings) */}
-      <View
-        style={[
-          styles.tabBar,
-          { borderTopColor: theme.border, backgroundColor: theme.background },
-        ]}
-      >
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityLabel="Main Tab"
-          onPress={() => onTabChange("main")}
-          style={styles.tabItem}
-        >
-          <HomeTabIcon active={activeTab === "main"} size={24} />
-          <Text
-            style={[
-              styles.tabLabel,
-              {
-                color:
-                  activeTab === "main" ? theme.accent : theme.textSecondary,
-              },
-            ]}
-          >
-            Main
-          </Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityLabel="Daily Tab"
-          onPress={() => onTabChange("daily")}
-          style={styles.tabItem}
-        >
-          <CalendarTabIcon active={activeTab === "daily"} size={24} />
-          <Text
-            style={[
-              styles.tabLabel,
-              {
-                color:
-                  activeTab === "daily" ? theme.accent : theme.textSecondary,
-              },
-            ]}
-          >
-            Daily
-          </Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityLabel="Settings Tab"
-          onPress={() => onOpenSettings()}
-          style={styles.tabItem}
-        >
-          <SettingsTabIcon active={activeTab === "settings"} size={24} />
-          <Text
-            style={[
-              styles.tabLabel,
-              {
-                color:
-                  activeTab === "settings" ? theme.accent : theme.textSecondary,
-              },
-            ]}
-          >
-            Settings
-          </Text>
-        </Pressable>
-      </View>
-
-      {/* Bottom Google Test AdMob Banner Ad */}
+      {/* Bottom Compact Google Test AdMob Banner Ad */}
       <View
         style={[
           styles.bottomBannerContainer,
@@ -430,6 +369,7 @@ export function LevelCompletedScreen({
   boardSize,
   shapeName,
   theme,
+  reduceMotion = false,
   onNext,
   onMenu,
 }: {
@@ -440,6 +380,7 @@ export function LevelCompletedScreen({
   boardSize: number;
   shapeName?: string;
   theme: ThemeColors;
+  reduceMotion?: boolean;
   onNext(): void;
   onMenu(): void;
 }) {
@@ -465,6 +406,9 @@ export function LevelCompletedScreen({
     <View style={styles.clearScreenRoot}>
       {/* Radiant Sunburst Background */}
       <SunburstBackground />
+
+      {/* Celebratory Particles & Arrow Confetti */}
+      <CelebrationOverlay reduceMotion={reduceMotion} />
 
       <ScrollView
         contentContainerStyle={styles.clearContentScroll}
@@ -953,94 +897,63 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     alignSelf: "center",
   },
-  menuScroll: {
-    flexGrow: 1,
+  homeHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 10,
-  },
-  dailyCardContainer: {
-    alignItems: "center",
-    marginTop: 4,
-  },
-  dailyCard: {
+    paddingTop: 8,
+    paddingBottom: 4,
     width: "100%",
-    maxWidth: 360,
-    height: 76,
-    borderRadius: 18,
-    overflow: "hidden",
-    shadowColor: "#2563EB",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.22,
-    shadowRadius: 8,
-    elevation: 4,
   },
-  dailyCardRow: {
-    flex: 1,
+  homeHeaderLeft: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
+    gap: 10,
   },
-  dailyCardLeft: {
+  homeHeaderRight: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
   },
-  dailyIconBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.22)",
+  headerActionBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    borderWidth: 1.5,
     alignItems: "center",
     justifyContent: "center",
-  },
-  dailyCardTag: {
-    fontFamily: type.bold,
-    fontSize: 10,
-    fontWeight: "800",
-    color: "rgba(255,255,255,0.85)",
-    letterSpacing: 0.8,
-  },
-  dailyCardDate: {
-    fontFamily: type.bold,
-    fontSize: 16,
-    fontWeight: "800",
-    color: "#FFFFFF",
-    marginTop: 1,
-  },
-  dailyPlayBtn: {
-    backgroundColor: "#FFFFFF",
-    paddingVertical: 7,
-    paddingHorizontal: 18,
-    borderRadius: 18,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 3,
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
     elevation: 2,
   },
-  dailyPlayBtnText: {
-    fontFamily: type.bold,
-    fontSize: 13,
-    fontWeight: "800",
-    color: "#2563EB",
+  menuScroll: {
+    flexGrow: 1,
+    justifyContent: "space-evenly",
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   titleContainer: {
     alignItems: "center",
-    marginVertical: 10,
+    marginVertical: 12,
   },
   mainMenuAppIcon: {
     width: 120,
     height: 120,
-    marginBottom: 4,
+    marginBottom: 8,
   },
   mainGameTitle: {
     fontFamily: type.bold,
     fontSize: 34,
     fontWeight: "900",
     letterSpacing: -0.6,
+  },
+  mainGameSubtitle: {
+    fontFamily: type.body,
+    fontSize: 14,
+    marginTop: 4,
   },
   menuBottomAction: {
     alignItems: "center",
@@ -1095,32 +1008,10 @@ const styles = StyleSheet.create({
   },
   bottomBannerContainer: {
     width: "100%",
+    height: 50,
     alignItems: "center",
     justifyContent: "center",
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "rgba(0, 0, 0, 0.06)",
-  },
-  tabBar: {
-    flexDirection: "row",
-    borderTopWidth: StyleSheet.hairlineWidth,
-    paddingVertical: 8,
-    paddingBottom: 12,
-    justifyContent: "space-around",
-    alignItems: "center",
-    width: "100%",
-    maxWidth: 480,
-    alignSelf: "center",
-  },
-  tabItem: {
-    alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-    gap: 4,
-  },
-  tabLabel: {
-    fontFamily: type.bold,
-    fontSize: 11,
-    fontWeight: "700",
+    marginBottom: 6,
   },
 
   // Gameplay Header

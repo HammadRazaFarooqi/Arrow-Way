@@ -312,6 +312,32 @@ export function SettingsGearIcon({ size = 24, tint = '#007AFF' }: { size?: numbe
   );
 }
 
+export function HelpIcon({ size = 22, tint = '#007AFF' }: { size?: number; tint?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Circle cx="12" cy="12" r="9.5" stroke={tint} strokeWidth="2" fill="none" />
+      <Path
+        d="M 9.5 9 C 9.5 7.6 10.6 6.5 12 6.5 C 13.4 6.5 14.5 7.6 14.5 9 C 14.5 10.5 12 11.5 12 13"
+        stroke={tint}
+        strokeWidth="2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <Circle cx="12" cy="16.5" r="1.2" fill={tint} />
+    </Svg>
+  );
+}
+
+export function CalendarHeaderIcon({ size = 22, tint = '#007AFF' }: { size?: number; tint?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Rect x="3" y="4" width="18" height="17" rx="4" stroke={tint} strokeWidth="2" fill="none" />
+      <Path d="M 3 9 L 21 9 M 8 2 L 8 5 M 16 2 L 16 5" stroke={tint} strokeWidth="2" strokeLinecap="round" />
+      <Circle cx="12" cy="14.5" r="2.2" fill={tint} />
+    </Svg>
+  );
+}
+
 const genericPaths = {
   settings: cogPath,
   pause: 'M 9 6 L 9 18 M 15 6 L 15 18',
