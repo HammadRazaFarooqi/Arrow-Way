@@ -66,7 +66,17 @@ function constructLevel(
   mask: string[] | undefined,
   isTutorial: boolean,
   random: () => number,
+  levelNumber: number = 1,
 ): Board {
+  // Long-arrow probability and max segment lengths scale with level:
+  //   Levels  1-9  : compact only  (maxSeg1 = 1-2, maxSeg2 = 1)
+  //   Levels 10-24 : 10% long     (maxSeg1 up to 4, maxSeg2 up to 2)
+  //   Levels 25-49 : 18% long     (maxSeg1 up to 5, maxSeg2 up to 3)
+  //   Levels  50+  : 25% long + 8% double-bend Z/S  (seg1 up to 6, seg2 up to 4)
+  const longProb   = levelNumber >= 50 ? 0.25 : levelNumber >= 25 ? 0.18 : levelNumber >= 10 ? 0.10 : 0;
+  const zProb      = levelNumber >= 50 ? 0.08 : 0;
+  const longSeg1   = levelNumber >= 50 ? 6     : levelNumber >= 25 ? 5     : levelNumber >= 10 ? 4     : 2;
+  const longSeg2   = levelNumber >= 50 ? 4     : levelNumber >= 25 ? 3     : levelNumber >= 10 ? 2     : 1;
   const isAllowed = (r: number, c: number) => {
     if (r < 0 || r >= size || c < 0 || c >= size) return false;
     if (!mask) return true;
@@ -174,9 +184,12 @@ function constructLevel(
     for (const head of candidates.slice(0, searchLimit)) {
       const [dr, dc] = vectors[head.dir];
       const backDir = [-dr, -dc] as const;
+      const isLong = !isTutorial && random() < longProb;
       const maxSeg1 = isTutorial
         ? 1 + Math.floor(random() * 2)
-        : (random() < 0.70 ? 1 : 2);
+        : isLong
+          ? 2 + Math.floor(random() * (longSeg1 - 1))   // 2..longSeg1
+          : (random() < 0.70 ? 1 : 2);
       const pts: Point[] = [{ r: head.r, c: head.c }];
       let curR = head.r;
       let curC = head.c;
@@ -213,7 +226,9 @@ function constructLevel(
         const turn = chosenDirs[0];
         const maxSeg2 = isTutorial
           ? 1 + Math.floor(random() * 2)
-          : (random() < 0.85 ? 1 : 2);
+          : isLong
+            ? 1 + Math.floor(random() * longSeg2)       // 1..longSeg2
+            : (random() < 0.85 ? 1 : 2);
         let tr = curR;
         let tc = curC;
         let turned = 0;
@@ -230,7 +245,7 @@ function constructLevel(
           curR = tr;
           curC = tc;
 
-          if (isTutorial && random() < 0.45) {
+          if ((isTutorial && random() < 0.45) || (!isTutorial && isLong && random() < zProb)) {
             const secondDirs =
               turn[0] === 0
                 ? ([[1, 0], [-1, 0]] as const)
@@ -551,7 +566,7 @@ export function generateLevel(number: number): Level {
 
   for (let attempt = 0; attempt < 8; attempt++) {
     const seed = seedFor(number, attempt);
-    const board = constructLevel(size, count, mask, isTutorial, randomFrom(seed));
+    const board = constructLevel(size, count, mask, isTutorial, randomFrom(seed), number);
     board.shapeName = shapeName;
 
     if (board.arrows.length > 0) {
@@ -754,7 +769,7 @@ export function generateDailyLevel(date: Date = new Date()): Level {
 
   for (let attempt = 0; attempt < 8; attempt++) {
     const seed = dailySeedFor(year, month, day, attempt);
-    const board = constructLevel(size, targetCount, mask, false, randomFrom(seed));
+    const board = constructLevel(size, targetCount, mask, false, randomFrom(seed), 50); // daily = long-arrow tier
     board.shapeName = theme.name;
 
     if (board.arrows.length > 0) {
