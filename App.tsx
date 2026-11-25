@@ -647,6 +647,12 @@ function ArrowWay() {
     return () => sub.remove();
   }, [handleBack]);
 
+  const rootBg = page === "cleared" ? "#0284C7" : theme.background;
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(rootBg).catch(() => undefined);
+  }, [rootBg]);
+
   // Phase 1: Pure Splash Screen (1.5 seconds) - centered mark only, NO text, NO spinner
   if (!splashDone) {
     return <ArrowwaySplashScreen />;
@@ -664,12 +670,6 @@ function ArrowWay() {
   const remainingArrows = data.progress.active.length;
   const progressRatio =
     totalArrows > 0 ? (totalArrows - remainingArrows) / totalArrows : 0;
-
-  const rootBg = page === "cleared" ? "#0284C7" : theme.background;
-
-  useEffect(() => {
-    void SystemUI.setBackgroundColorAsync(rootBg).catch(() => undefined);
-  }, [rootBg]);
 
   return (
     <View
