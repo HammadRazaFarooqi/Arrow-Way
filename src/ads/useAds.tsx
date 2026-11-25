@@ -174,16 +174,27 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
   const { width } = useWindowDimensions();
   const [adFailed, setAdFailed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(30);
   const unitId = ids?.banner ?? ids?.smallBanner;
 
   // Auto-refresh banner every 30 seconds when app is active in foreground (compliant with AdMob guidelines)
   useEffect(() => {
     const timer = setInterval(() => {
       if (AppState.currentState === 'active') {
-        setRefreshKey((prev) => prev + 1);
-        setAdFailed(false);
+        setSecondsLeft((prevSec) => {
+          if (prevSec <= 1) {
+            setRefreshKey((k) => {
+              const nextKey = k + 1;
+              console.log(`[AdMob Banner] Auto-refresh triggered! Cycle #${nextKey}`);
+              return nextKey;
+            });
+            setAdFailed(false);
+            return 30;
+          }
+          return prevSec - 1;
+        });
       }
-    }, 30000); // 30 seconds
+    }, 1000);
 
     return () => clearInterval(timer);
   }, []);
@@ -197,7 +208,13 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
             size={native.BannerAdSize.BANNER}
             unitId={unitId}
             requestOptions={requestOptions}
-            onAdFailedToLoad={() => setAdFailed(true)}
+            onAdLoaded={() => {
+              console.log(`[AdMob Banner] New Ad loaded successfully (Refresh #${refreshKey})`);
+            }}
+            onAdFailedToLoad={(err) => {
+              console.log(`[AdMob Banner] Ad failed to load:`, err);
+              setAdFailed(true);
+            }}
           />
         </View>
       );
@@ -214,7 +231,9 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
         </View>
         <View style={bannerStyles.testAdTextCol}>
           <Text style={bannerStyles.testAdTitle}>Google AdMob Test Banner</Text>
-          <Text style={bannerStyles.testAdSub}>320 × 50 • Auto-refreshing (30s)</Text>
+          <Text style={bannerStyles.testAdSub}>
+            Refreshed {refreshKey}x • Next in {secondsLeft}s
+          </Text>
         </View>
       </View>
     </View>
