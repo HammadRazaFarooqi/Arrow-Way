@@ -12,6 +12,7 @@ import React, { Component, type ErrorInfo, useCallback, useEffect, useMemo, useR
 import {
   AccessibilityInfo,
   BackHandler,
+  Platform,
   Pressable,
   StatusBar,
   StyleSheet,
@@ -682,7 +683,8 @@ function ArrowWay() {
         {
           backgroundColor: page === "cleared" ? "#007AFF" : theme.background,
           paddingTop: page === "cleared" ? 0 : insets.top,
-          paddingBottom: insets.bottom,
+          // Safe bottom padding for Android (handles 3-button nav ~48dp, gesture bar ~16-24dp, or fallback 16dp)
+          paddingBottom: Math.max(insets.bottom, Platform.OS === "android" ? 16 : 0),
         },
       ]}
       onLayout={() => void SplashScreen.hideAsync().catch(() => undefined)}

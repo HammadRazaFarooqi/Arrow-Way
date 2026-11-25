@@ -6,6 +6,7 @@ import {
   Image,
   Linking,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,6 +14,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, {
   Defs,
   G,
@@ -82,6 +84,7 @@ export function MainMenu({
   onSpecials(): void;
   onOpenSettings(): void;
 }) {
+  const insets = useSafeAreaInsets();
   return (
     <View style={[styles.menuRoot, { backgroundColor: theme.background }]}>
       {/* Top Header: [Daily Mission] [How to Play] on Left, [Settings] on Right */}
@@ -191,7 +194,11 @@ export function MainMenu({
       <View
         style={[
           styles.bottomBannerContainer,
-          { backgroundColor: theme.background },
+          {
+            backgroundColor: theme.background,
+            // Extra clearance so banner ad never touches or conflicts with Android 3-button nav or swipe-to-minimize gestures
+            marginBottom: Math.max(Platform.OS === "android" ? 10 : 6, insets.bottom > 0 ? 8 : 16),
+          },
         ]}
       >
         <MenuBanner native={ads} />
