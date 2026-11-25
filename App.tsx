@@ -8,6 +8,7 @@ import {
 import type { SpecialBoard } from "./src/specials/build.ts";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
+import * as SystemUI from "expo-system-ui";
 import React, { Component, type ErrorInfo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AccessibilityInfo,
@@ -664,15 +665,24 @@ function ArrowWay() {
   const progressRatio =
     totalArrows > 0 ? (totalArrows - remainingArrows) / totalArrows : 0;
 
+  const rootBg = page === "cleared" ? "#0284C7" : theme.background;
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(rootBg).catch(() => undefined);
+  }, [rootBg]);
+
   return (
     <View
       style={[
         styles.root,
         {
-          backgroundColor: page === "cleared" ? "#007AFF" : theme.background,
+          backgroundColor: rootBg,
           paddingTop: page === "cleared" ? 0 : insets.top,
-          // Safe bottom padding for Android (handles 3-button nav ~48dp, gesture bar ~16-24dp, or fallback 16dp)
-          paddingBottom: Math.max(insets.bottom, Platform.OS === "android" ? 16 : 0),
+          // Edge-to-edge on cleared screen; safe bottom padding on all other screens
+          paddingBottom:
+            page === "cleared"
+              ? 0
+              : Math.max(insets.bottom, Platform.OS === "android" ? 16 : 0),
         },
       ]}
       onLayout={() => void SplashScreen.hideAsync().catch(() => undefined)}

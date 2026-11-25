@@ -391,6 +391,7 @@ export function LevelCompletedScreen({
   onNext(): void;
   onMenu(): void;
 }) {
+  const insets = useSafeAreaInsets();
   const cardSize = 220;
   const bounds = getOccupiedBounds(boardArrows, boardSize);
   const cell = 44;
@@ -418,7 +419,13 @@ export function LevelCompletedScreen({
       <CelebrationOverlay reduceMotion={reduceMotion} />
 
       <ScrollView
-        contentContainerStyle={styles.clearContentScroll}
+        contentContainerStyle={[
+          styles.clearContentScroll,
+          {
+            paddingTop: Math.max(insets.top + 16, 32),
+            paddingBottom: Math.max(insets.bottom + 20, Platform.OS === "android" ? 36 : 32),
+          },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* Title */}
@@ -1123,6 +1130,7 @@ const styles = StyleSheet.create({
   // Level Clear Screen (Image 5)
   clearScreenRoot: {
     flex: 1,
+    backgroundColor: "#0284C7",
   },
   clearContentScroll: {
     flexGrow: 1,
