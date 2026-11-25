@@ -79,6 +79,104 @@ function buildSvgPathD(coords: PixelPoint[]): string {
   return d;
 }
 
+// Memoized static arrow — only re-renders when its own props change
+const StaticArrow = memo(function StaticArrow({
+  arrow,
+  cell,
+  strokeWidth,
+  headLen,
+  headBaseWidth,
+  strokeColor,
+  isHint,
+  isBlocker,
+  locked,
+  onPick,
+}: {
+  arrow: Arrow;
+  cell: number;
+  strokeWidth: number;
+  headLen: number;
+  headBaseWidth: number;
+  strokeColor: string;
+  isHint: boolean;
+  isBlocker: boolean;
+  locked: boolean;
+  onPick(id: number): void;
+}) {
+  const pts = arrow.points || [{ r: arrow.row, c: arrow.column }];
+  const pixelPts = gridToPixels(pts, cell);
+  const tip = pixelPts[pixelPts.length - 1];
+  const rot = angles[arrow.direction];
+  const shaftPts = getShaftRetractedPoints(pixelPts, headLen, arrow.direction);
+  const pathD = buildSvgPathD(shaftPts);
+
+  return (
+    <G
+      accessibilityLabel={`Arrow ${arrow.id}`}
+      {...(Platform.OS === 'web' ? {} : {
+        onAccessibilityTap: () => { if (!locked) onPick(arrow.id); },
+        accessible: true, accessibilityRole: 'button' as const,
+      })}
+    >
+      {/* Hint / Blocker Glow */}
+      {(isHint || isBlocker) && (
+        <G>
+          <Path
+            d={pathD}
+            stroke={strokeColor}
+            strokeWidth={strokeWidth + 8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={0.35}
+            fill="none"
+          />
+          <SharpArrowHead
+            tipX={tip.x}
+            tipY={tip.y}
+            angle={rot}
+            length={headLen}
+            baseWidth={headBaseWidth}
+            color={strokeColor}
+            opacity={0.35}
+            scale={1.35}
+          />
+        </G>
+      )}
+
+      {/* Arrow Polyline Shaft */}
+      <Path
+        d={pathD}
+        stroke={strokeColor}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+
+      {/* Sharp Pointed Arrowhead */}
+      <SharpArrowHead
+        tipX={tip.x}
+        tipY={tip.y}
+        angle={rot}
+        length={headLen}
+        baseWidth={headBaseWidth}
+        color={strokeColor}
+      />
+
+      {/* Touch Target */}
+      <Path
+        d={pathD}
+        stroke="transparent"
+        strokeWidth={Math.max(40, cell * 0.95)}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <Circle cx={tip.x} cy={tip.y} r={cell * 0.65} fill="transparent" />
+    </G>
+  );
+});
+
 /**
  * Animated moving section of a successfully escaping arrow.
  * Slices the extended polyline on each frame:
@@ -726,10 +824,10 @@ export function PlayBoard({
     [],
   );
 
-  // Guide dots coordinates within occupied bounds
-  const dots = useMemo(() => {
-    if (!showDots) return [];
-    const pts: PixelPoint[] = [];
+  // Guide dots SVG path memoized so it is not rebuilt on every render
+  const dotsPathD = useMemo(() => {
+    if (!showDots) return '';
+    const parts: string[] = [];
     const minR = Math.max(0, Math.floor(bounds.minR));
     const maxR = Math.min(size - 1, Math.ceil(bounds.maxR));
     const minC = Math.max(0, Math.floor(bounds.minC));
@@ -737,11 +835,13 @@ export function PlayBoard({
 
     for (let r = minR; r <= maxR; r++) {
       for (let c = minC; c <= maxC; c++) {
-        pts.push({ x: c * cell + halfCell, y: r * cell + halfCell });
+        parts.push(`M ${c * cell + halfCell} ${r * cell + halfCell} h 0.01`);
       }
     }
-    return pts;
+    return parts.join(' ');
   }, [bounds, size, cell, halfCell, showDots]);
+
+  const stableOnPick = useCallback((id: number) => onPickRef.current(id), []);
 
   return (
     <View
@@ -765,8 +865,9 @@ export function PlayBoard({
           viewBox={`${curViewBoxX} ${curViewBoxY} ${curViewBoxW} ${curViewBoxH}`}
           style={StyleSheet.absoluteFill}
         >
-          {showDots && <Path d={dots.map(d => `M ${d.x} ${d.y} h 0.01`).join(' ')}
-            stroke={theme.dot} strokeWidth={4} strokeLinecap="round" />}
+          {showDots && dotsPathD.length > 0 && (
+            <Path d={dotsPathD} stroke={theme.dot} strokeWidth={4} strokeLinecap="round" />
+          )}
         </Svg>
 
         {/* Static Arrows Layer */}
@@ -787,21 +888,9 @@ export function PlayBoard({
           </Defs>
 
           {arrowList.map((arrow) => {
-            const isAnimating = animatingArrowIds.has(arrow.id);
+            if (animatingArrowIds.has(arrow.id)) return null;
             const isBlocker = blockerArrow?.id === arrow.id;
             const isHint = hintArrowId === arrow.id;
-
-            // When piece is animating, render it on the animated layers
-            if (isAnimating) return null;
-
-            const pts = arrow.points || [{ r: arrow.row, c: arrow.column }];
-            const pixelPts = gridToPixels(pts, cell);
-            const tip = pixelPts[pixelPts.length - 1];
-            const rot = angles[arrow.direction];
-
-            const shaftPts = getShaftRetractedPoints(pixelPts, headLen, arrow.direction);
-            const pathD = buildSvgPathD(shaftPts);
-
             const strokeColor = isBlocker
               ? theme.arrowBlocked
               : isHint
@@ -809,70 +898,19 @@ export function PlayBoard({
               : theme.arrowDefault;
 
             return (
-              <G
+              <StaticArrow
                 key={arrow.id}
-                accessibilityLabel={`Arrow ${arrow.id}`}
-                {...(Platform.OS === 'web' ? {} : {
-                  onAccessibilityTap: () => { if (!locked) onPick(arrow.id); },
-                  accessible: true, accessibilityRole: 'button' as const,
-                })}
-              >
-                {/* Hint / Blocker Glow */}
-                {(isHint || isBlocker) && (
-                  <G>
-                    <Path
-                      d={pathD}
-                      stroke={isBlocker ? theme.arrowBlocked : theme.arrowActive}
-                      strokeWidth={strokeWidth + 8}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      opacity={0.35}
-                      fill="none"
-                    />
-                    <SharpArrowHead
-                      tipX={tip.x}
-                      tipY={tip.y}
-                      angle={rot}
-                      length={headLen}
-                      baseWidth={headBaseWidth}
-                      color={isBlocker ? theme.arrowBlocked : theme.arrowActive}
-                      opacity={0.35}
-                      scale={1.35}
-                    />
-                  </G>
-                )}
-
-                {/* Arrow Polyline Shaft */}
-                <Path
-                  d={pathD}
-                  stroke={strokeColor}
-                  strokeWidth={strokeWidth}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-
-                {/* Sharp Pointed Arrowhead */}
-                <SharpArrowHead
-                  tipX={tip.x}
-                  tipY={tip.y}
-                  angle={rot}
-                  length={headLen}
-                  baseWidth={headBaseWidth}
-                  color={strokeColor}
-                />
-
-                {/* Touch Target */}
-                <Path
-                  d={pathD}
-                  stroke="transparent"
-                  strokeWidth={Math.max(40, cell * 0.95)}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <Circle cx={tip.x} cy={tip.y} r={cell * 0.65} fill="transparent" />
-              </G>
+                arrow={arrow}
+                cell={cell}
+                strokeWidth={strokeWidth}
+                headLen={headLen}
+                headBaseWidth={headBaseWidth}
+                strokeColor={strokeColor}
+                isHint={isHint}
+                isBlocker={isBlocker}
+                locked={locked}
+                onPick={stableOnPick}
+              />
             );
           })}
 

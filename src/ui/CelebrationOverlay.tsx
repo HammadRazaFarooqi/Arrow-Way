@@ -38,11 +38,11 @@ export function CelebrationOverlay({ reduceMotion = false }: CelebrationOverlayP
   const { width, height } = useWindowDimensions();
   const reduceMotionAnim = useRef(new Animated.Value(0)).current;
 
-  // Generate a stable pool of 32 particles once per screen mount
+  // Generate a stable pool of 20 GPU-friendly particles once per screen mount
   const particlesRef = useRef<ParticleConfig[] | null>(null);
   if (!particlesRef.current) {
     const list: ParticleConfig[] = [];
-    const count = 34;
+    const count = 20;
     for (let i = 0; i < count; i++) {
       // Angle distributed with natural spread and upward bias
       const angle = (i / count) * 2 * Math.PI + (Math.random() - 0.5) * 0.4;
@@ -173,6 +173,8 @@ export function CelebrationOverlay({ reduceMotion = false }: CelebrationOverlayP
         return (
           <Animated.View
             key={p.id}
+            renderToHardwareTextureAndroid
+            shouldRasterizeIOS
             style={[
               styles.particleWrapper,
               {

@@ -168,25 +168,13 @@ function ArrowWay() {
   const [splashDone, setSplashDone] = useState(false);
   const [loadingDone, setLoadingDone] = useState(false);
 
-  // 1. Native splash screen delay: exactly 1.5 seconds
+  // 1. Native splash screen: hide as soon as fonts + data are ready (no artificial delay)
   useEffect(() => {
-    const splashTimer = setTimeout(() => {
-      void SplashScreen.hideAsync().catch(() => undefined);
-      setSplashDone(true);
-    }, 2000);
-
-    return () => clearTimeout(splashTimer);
-  }, []);
-
-  // 2. In-app loading screen delay: exactly 2.0 seconds after splash screen
-  useEffect(() => {
-    if (!splashDone) return;
-    const loadingTimer = setTimeout(() => {
-      setLoadingDone(true);
-    }, 2000);
-
-    return () => clearTimeout(loadingTimer);
-  }, [splashDone]);
+    if (!fonts || !data) return;
+    void SplashScreen.hideAsync().catch(() => undefined);
+    setSplashDone(true);
+    setLoadingDone(true);
+  }, [fonts, data]);
 
   const [page, setPage] = useState<Page>("home");
   const pageRef = useRef<Page>("home");

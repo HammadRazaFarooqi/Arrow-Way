@@ -1,5 +1,5 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { AppState, NativeModules, Platform, StyleSheet, Text, TurboModuleRegistry, View, useWindowDimensions } from 'react-native';
 import config from './config.json';
 import { createAdSlot, type FullscreenEvent, type AdResult } from './fullscreen.ts';
@@ -175,24 +175,28 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
   const [adFailed, setAdFailed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(30);
+  const countdownRef = useRef(30);
   const unitId = ids?.banner ?? ids?.smallBanner;
 
-  // Auto-refresh banner every 30 seconds when app is active in foreground (compliant with AdMob guidelines)
+  // Auto-refresh banner every 30 seconds when app is active.
+  // The countdown ref avoids a setState-per-second in the parent tree;
+  // only the BannerAd remount (refreshKey) and the debug text (secondsLeft)
+  // trigger renders — and only inside this component.
   useEffect(() => {
     const timer = setInterval(() => {
-      if (AppState.currentState === 'active') {
-        setSecondsLeft((prevSec) => {
-          if (prevSec <= 1) {
-            setRefreshKey((k) => {
-              const nextKey = k + 1;
-              console.log(`[AdMob Banner] Auto-refresh triggered! Cycle #${nextKey}`);
-              return nextKey;
-            });
-            setAdFailed(false);
-            return 30;
-          }
-          return prevSec - 1;
+      if (AppState.currentState !== 'active') return;
+      countdownRef.current -= 1;
+      if (countdownRef.current <= 0) {
+        countdownRef.current = 30;
+        setRefreshKey((k) => {
+          const nextKey = k + 1;
+          console.log(`[AdMob Banner] Auto-refresh triggered! Cycle #${nextKey}`);
+          return nextKey;
         });
+        setAdFailed(false);
+        setSecondsLeft(30);
+      } else {
+        setSecondsLeft(countdownRef.current);
       }
     }, 1000);
 
