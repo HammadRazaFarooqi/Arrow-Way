@@ -24,7 +24,7 @@ import {
 } from "react-native-safe-area-context";
 import type { Arrow } from "./src/game/rules.ts";
 import { useAds, wantsInterstitial } from "./src/ads/useAds";
-import { generateLevel, type Level } from "./src/game/generator.ts";
+import { generateDailyLevel, generateLevel, type Level } from "./src/game/generator.ts";
 import {
   advance,
   startLevel,
@@ -586,14 +586,10 @@ function ArrowWay() {
 
   // Daily Challenge mode
   function handleDailyPlay() {
-    // Generates a daily themed level based on day of year
-    const now = new Date();
-    const dayOfYear = Math.floor(
-      (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000,
-    );
-    const dailyBoard = generateLevel(100 + (dayOfYear % 30));
+    // Generates a daily themed level with unique daily silhouette
+    const dailyBoard = generateDailyLevel(new Date());
     const progress = restart(dailyBoard, {
-      level: 100 + (dayOfYear % 30),
+      level: dailyBoard.number,
       active: dailyBoard.arrows.map((a) => a.id),
       lives: 3,
       reviveUsed: false,
@@ -796,7 +792,7 @@ function ArrowWay() {
           level={data.progress.level}
           boardArrows={data.board.arrows}
           boardSize={data.board.size}
-          shapeName={data.mode === "daily" ? undefined : data.board.shapeName}
+          shapeName={data.board.shapeName}
           theme={theme}
           reduceMotion={reduced}
           onNext={() => {

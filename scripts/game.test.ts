@@ -7,7 +7,7 @@ import {
   isShapeLevel,
   type ShapeFamily,
 } from '../src/game/shapes.ts';
-import { generateLevel, type Level } from '../src/game/generator.ts';
+import { generateDailyLevel, generateLevel, DAILY_THEMES, type Level } from '../src/game/generator.ts';
 import {
   directions,
   findClosestArrow,
@@ -755,3 +755,66 @@ test('pinch-to-zoom anchored focal point, pan clamping, and gesture tap cancella
   }
   assert.equal(tapAccepted, false, 'Pinch or drag must cancel tap to prevent accidental move or life loss');
 });
+
+test('normal levels scale arrow counts progressively, use compact arrows, and eliminate empty gaps', () => {
+  // Arrow counts must scale progressively from level 3 up through higher levels
+  const testLevels = [3, 5, 10, 15, 20, 25, 50, 100];
+  const arrowCounts: number[] = [];
+
+  for (const lvl of testLevels) {
+    const board = generateLevel(lvl);
+    arrowCounts.push(board.arrows.length);
+
+    // 1. Average arrow length must be compact (<= 3.0 cells per arrow)
+    const totalCells = board.arrows.reduce((sum, a) => sum + getOccupiedPoints(a).length, 0);
+    const avgLen = totalCells / board.arrows.length;
+    assert.ok(avgLen <= 3.0, `Level ${lvl} avg arrow length was ${avgLen.toFixed(2)}, expected <= 3.0`);
+
+    // 2. Solvability must remain 100%
+    const sol = solve(board);
+    assert.ok(sol, `Level ${lvl} must be solvable`);
+    assert.equal(sol.length, board.arrows.length);
+  }
+
+  // Monotonic / progressive arrow scaling verification
+  for (let i = 1; i < arrowCounts.length; i++) {
+    assert.ok(
+      arrowCounts[i] > arrowCounts[i - 1],
+      `Expected level ${testLevels[i]} (${arrowCounts[i]}) to have more arrows than level ${testLevels[i - 1]} (${arrowCounts[i - 1]})`
+    );
+  }
+});
+
+test('daily challenge generates unique thematic silhouettes with dense compact arrows for every day of the week', () => {
+  // Test across a full 7-day week
+  const themeNamesSeen = new Set<string>();
+
+  for (let d = 0; d < 7; d++) {
+    // 2026-11-22 is a Sunday (day 0) through 2026-11-28 Saturday (day 6)
+    const date = new Date(2026, 10, 22 + d);
+    const daily = generateDailyLevel(date);
+
+    assert.equal(daily.size, 14, 'Daily challenge board size must be 14x14');
+    assert.ok(daily.shapeName, 'Daily challenge must have a theme name');
+    themeNamesSeen.add(daily.shapeName);
+
+    // Dense compact packing: must have 38+ arrows
+    assert.ok(
+      daily.arrows.length >= 38,
+      `Day ${d} (${daily.shapeName}) had ${daily.arrows.length} arrows, expected >= 38`
+    );
+
+    // Solvability check
+    const sol = solve(daily);
+    assert.ok(sol, `Daily challenge for day ${d} (${daily.shapeName}) must be solvable`);
+    assert.equal(sol.length, daily.arrows.length);
+
+    // Deterministic check
+    const repeat = generateDailyLevel(date);
+    assert.deepEqual(daily.arrows, repeat.arrows, 'Same date must generate identical daily puzzle');
+  }
+
+  // All 7 days must have unique theme names
+  assert.equal(themeNamesSeen.size, 7, 'All 7 days of the week must have distinct theme silhouettes');
+});
+

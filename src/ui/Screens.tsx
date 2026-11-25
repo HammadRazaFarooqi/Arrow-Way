@@ -262,7 +262,7 @@ export function GameHeader({
               { color: theme.textSecondary },
             ]}
           >
-            {daily ? todayFormatted : shapeName || "Normal"}
+            {daily ? (shapeName ? `${shapeName} • ${todayFormatted}` : todayFormatted) : shapeName || "Normal"}
           </Text>
         </View>
 
@@ -420,7 +420,7 @@ export function LevelCompletedScreen({
         </Text>
         {isDaily ? (
           <Text style={styles.clearScreenSubtitle}>
-            Great job on today's puzzle!
+            {shapeName ? `${shapeName} Challenge • Solved!` : "Great job on today's puzzle!"}
           </Text>
         ) : shapeName ? (
           <Text style={styles.clearScreenSubtitle}>Revealed: {shapeName}</Text>

@@ -98,27 +98,43 @@ function constructLevel(
     return true;
   }
 
-  for (let iter = 0; iter < targetCount * 2; iter++) {
+  function freeNeighbors(r: number, c: number): number {
+    let count = 0;
+    for (const [dr, dc] of Object.values(vectors)) {
+      const nr = r + dr;
+      const nc = c + dc;
+      if (nr >= 0 && nr < size && nc >= 0 && nc < size && isAllowed(nr, nc) && occupied[nr * size + nc] === 0) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  const maxIters = isTutorial ? targetCount * 2 : targetCount * 8;
+  for (let iter = 0; iter < maxIters; iter++) {
     if (arrows.length >= targetCount || freeCells.length === 0) break;
 
-    const sampleSize = Math.min(freeCells.length, size <= 20 ? freeCells.length : 80);
-    const candidates: { r: number; c: number; dir: Direction; distCenter: number }[] = [];
+    const sampleSize = isTutorial
+      ? Math.min(freeCells.length, size <= 20 ? freeCells.length : 80)
+      : Math.min(freeCells.length, 140);
+    const candidates: { r: number; c: number; dir: Direction; distCenter: number; nFree: number }[] = [];
 
     for (let s = 0; s < sampleSize; s++) {
-      const idx = size <= 20 ? s : Math.floor(random() * freeCells.length);
+      const idx = isTutorial && size <= 20 ? s : Math.floor(random() * freeCells.length);
       const cell = freeCells[idx];
       if (occupied[cell.idx] === 1) continue;
 
       for (const dir of directions) {
         if (isRayClear(cell.r, cell.c, dir)) {
           const distCenter = Math.hypot(cell.r - center, cell.c - center);
-          candidates.push({ r: cell.r, c: cell.c, dir, distCenter });
+          const nFree = isTutorial ? 0 : freeNeighbors(cell.r, cell.c);
+          candidates.push({ r: cell.r, c: cell.c, dir, distCenter, nFree });
         }
       }
     }
 
     if (candidates.length === 0) {
-      if (size > 20 && sampleSize < freeCells.length) {
+      if (sampleSize < freeCells.length) {
         for (const cell of freeCells) {
           for (const dir of directions) {
             if (isRayClear(cell.r, cell.c, dir)) {
@@ -127,10 +143,11 @@ function constructLevel(
                 c: cell.c,
                 dir,
                 distCenter: Math.hypot(cell.r - center, cell.c - center),
+                nFree: isTutorial ? 0 : freeNeighbors(cell.r, cell.c),
               });
             }
           }
-          if (candidates.length > 30) break;
+          if (candidates.length > 40) break;
         }
       }
       if (candidates.length === 0) break;
@@ -143,20 +160,23 @@ function constructLevel(
       }
     } else {
       const phase = arrows.length / targetCount;
-      if (phase < 0.6) {
-        candidates.sort((a, b) => (a.distCenter - b.distCenter) + (random() - 0.5) * 1.5);
+      if (phase < 0.65) {
+        // Center-first + crevice filling to eliminate gaps early
+        candidates.sort((a, b) => (a.distCenter - b.distCenter) * 0.8 + (a.nFree - b.nFree) * 0.6 + (random() - 0.5) * 1.5);
       } else {
-        candidates.sort((a, b) => (b.distCenter - a.distCenter) + (random() - 0.5) * 1.5);
+        // Outer cells + crevice filling to finish clean perimeter
+        candidates.sort((a, b) => (b.distCenter - a.distCenter) * 0.8 + (a.nFree - b.nFree) * 0.7 + (random() - 0.5) * 1.5);
       }
     }
 
     let placed = false;
-    for (const head of candidates.slice(0, 30)) {
+    const searchLimit = isTutorial ? 30 : 50;
+    for (const head of candidates.slice(0, searchLimit)) {
       const [dr, dc] = vectors[head.dir];
       const backDir = [-dr, -dc] as const;
       const maxSeg1 = isTutorial
         ? 1 + Math.floor(random() * 2)
-        : 1 + Math.floor(random() * (size >= 30 ? 6 : 4));
+        : (random() < 0.70 ? 1 : 2);
       const pts: Point[] = [{ r: head.r, c: head.c }];
       let curR = head.r;
       let curC = head.c;
@@ -171,16 +191,29 @@ function constructLevel(
       if (curR === head.r && curC === head.c) continue;
       pts.unshift({ r: curR, c: curC });
 
-      const turnProb = isTutorial ? 0.85 : 0.80;
+      const turnProb = isTutorial ? 0.85 : 0.65;
       if (random() < turnProb) {
         const turnDirs =
           head.dir === 'up' || head.dir === 'down'
             ? ([[0, 1], [0, -1]] as const)
             : ([[1, 0], [-1, 0]] as const);
-        const turn = turnDirs[Math.floor(random() * turnDirs.length)];
+
+        let chosenDirs = [...turnDirs];
+        if (!isTutorial) {
+          // Prefer turn direction entering tighter crevices to eliminate empty holes
+          chosenDirs.sort((t1, t2) => {
+            const f1 = freeNeighbors(curR + t1[0], curC + t1[1]);
+            const f2 = freeNeighbors(curR + t2[0], curC + t2[1]);
+            return f1 - f2;
+          });
+        } else {
+          chosenDirs = [turnDirs[Math.floor(random() * turnDirs.length)]];
+        }
+
+        const turn = chosenDirs[0];
         const maxSeg2 = isTutorial
           ? 1 + Math.floor(random() * 2)
-          : 1 + Math.floor(random() * 3);
+          : (random() < 0.85 ? 1 : 2);
         let tr = curR;
         let tc = curC;
         let turned = 0;
@@ -197,7 +230,7 @@ function constructLevel(
           curR = tr;
           curC = tc;
 
-          if (!isTutorial && random() < 0.45) {
+          if (isTutorial && random() < 0.45) {
             const secondDirs =
               turn[0] === 0
                 ? ([[1, 0], [-1, 0]] as const)
@@ -613,3 +646,153 @@ export function generateLevel(number: number): Level {
     usedFallback: true,
   };
 }
+
+// -------------------------------------------------------------
+// Daily Challenge Generation (Unique Daily Themed Silhouettes)
+// -------------------------------------------------------------
+
+export type DailyTheme = {
+  name: string;
+  displayName: string;
+};
+
+export const DAILY_THEMES: readonly DailyTheme[] = [
+  { name: 'Star', displayName: 'Star Challenge' },
+  { name: 'Shield', displayName: 'Shield Challenge' },
+  { name: 'Cross', displayName: 'Cross Challenge' },
+  { name: 'Diamond', displayName: 'Diamond Challenge' },
+  { name: 'Octagon', displayName: 'Octagon Challenge' },
+  { name: 'Gem', displayName: 'Gem Challenge' },
+  { name: 'Crown', displayName: 'Crown Challenge' },
+] as const;
+
+export function getDailyMask(dayOfWeek: number, size: number): string[] {
+  const mask: string[] = [];
+  const mid = (size - 1) / 2;
+  for (let r = 0; r < size; r++) {
+    let rowStr = '';
+    for (let c = 0; c < size; c++) {
+      let allowed = false;
+      const dr = Math.abs(r - mid);
+      const dc = Math.abs(c - mid);
+
+      switch (dayOfWeek) {
+        case 0: // Sunday: Star
+          allowed = (dr + dc <= mid * 1.15) || (dr <= 1.5 && dc <= mid * 0.95) || (dc <= 1.5 && dr <= mid * 0.95);
+          break;
+        case 1: // Monday: Shield
+          if (r < mid * 0.8) {
+            allowed = c >= 1 && c < size - 1;
+          } else {
+            allowed = dc <= (size - 1 - r) * 1.3 + 1;
+          }
+          break;
+        case 2: // Tuesday: Cross
+          allowed = (dr <= mid * 0.5 && dc <= mid * 0.95) || (dc <= mid * 0.5 && dr <= mid * 0.95);
+          break;
+        case 3: // Wednesday: Diamond
+          allowed = dr + dc <= mid * 1.15;
+          break;
+        case 4: // Thursday: Octagon
+          allowed = dr <= mid * 0.95 && dc <= mid * 0.95 && (dr + dc <= mid * 1.4);
+          break;
+        case 5: // Friday: Gem
+          if (r < mid * 0.6) {
+            allowed = dc <= mid * 0.5 + r * 0.8;
+          } else {
+            allowed = dc <= (size - 1 - r) * 1.1 + 1.5;
+          }
+          break;
+        case 6: // Saturday: Crown
+        default:
+          if (r >= mid * 0.5) {
+            allowed = c >= 1 && c < size - 1;
+          } else {
+            const peak1 = Math.abs(c - mid * 0.3) <= 1.5;
+            const peak2 = Math.abs(c - mid) <= 1.5;
+            const peak3 = Math.abs(c - (size - 1 - mid * 0.3)) <= 1.5;
+            allowed = peak1 || peak2 || peak3;
+          }
+          break;
+      }
+      rowStr += allowed ? '#' : '.';
+    }
+    mask.push(rowStr);
+  }
+  return mask;
+}
+
+export function dailySeedFor(year: number, month: number, day: number, attempt: number): number {
+  let hash = 2166136261;
+  for (const ch of `arrowway-daily-v2-${year}-${month}-${day}-${attempt}`) {
+    hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function generateDailyLevel(date: Date = new Date()): Level {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const dayOfWeek = date.getDay();
+  const theme = DAILY_THEMES[dayOfWeek];
+  const size = 14;
+  const mask = getDailyMask(dayOfWeek, size);
+
+  let totalAllowed = 0;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (mask[r][c] === '#') totalAllowed++;
+    }
+  }
+
+  const targetCount = Math.round(totalAllowed / 2.35);
+
+  let bestBoard: Board | null = null;
+  let bestSolution: number[] | null = null;
+  let bestSeed = 0;
+
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const seed = dailySeedFor(year, month, day, attempt);
+    const board = constructLevel(size, targetCount, mask, false, randomFrom(seed));
+    board.shapeName = theme.name;
+
+    if (board.arrows.length > 0) {
+      const solution = solve(board);
+      if (solution && solution.length === board.arrows.length) {
+        if (!bestBoard || board.arrows.length > bestBoard.arrows.length) {
+          bestBoard = board;
+          bestSolution = solution;
+          bestSeed = seed;
+
+          if (board.arrows.length >= Math.round(targetCount * 0.85)) {
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const levelNum = year * 10000 + month * 100 + day;
+
+  if (bestBoard && bestSolution) {
+    return {
+      size: bestBoard.size,
+      arrows: bestBoard.arrows,
+      shapeName: theme.name,
+      number: levelNum,
+      seed: bestSeed,
+      solution: bestSolution,
+      usedFallback: false,
+    };
+  }
+
+  // Fallback board
+  const fallback = generateLevel(50);
+  return {
+    ...fallback,
+    shapeName: theme.name,
+    number: levelNum,
+  };
+}
+

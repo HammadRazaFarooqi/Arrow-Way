@@ -1,6 +1,6 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { useEffect, useReducer, useState } from 'react';
-import { NativeModules, Platform, StyleSheet, Text, TurboModuleRegistry, View, useWindowDimensions } from 'react-native';
+import { AppState, NativeModules, Platform, StyleSheet, Text, TurboModuleRegistry, View, useWindowDimensions } from 'react-native';
 import config from './config.json';
 import { createAdSlot, type FullscreenEvent, type AdResult } from './fullscreen.ts';
 
@@ -173,13 +173,27 @@ export function wantsInterstitial(level: number) {
 export function MenuBanner({ native }: { native: NativeAds | null }) {
   const { width } = useWindowDimensions();
   const [adFailed, setAdFailed] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const unitId = ids?.banner ?? ids?.smallBanner;
+
+  // Auto-refresh banner every 30 seconds when app is active in foreground (compliant with AdMob guidelines)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        setRefreshKey((prev) => prev + 1);
+        setAdFailed(false);
+      }
+    }, 30000); // 30 seconds
+
+    return () => clearInterval(timer);
+  }, []);
 
   if (native?.BannerAd && unitId && width >= config.placements.minimumBannerWidth && !adFailed) {
     try {
       return (
         <View style={bannerStyles.slot}>
           <native.BannerAd
+            key={refreshKey}
             size={native.BannerAdSize.BANNER}
             unitId={unitId}
             requestOptions={requestOptions}
@@ -200,7 +214,7 @@ export function MenuBanner({ native }: { native: NativeAds | null }) {
         </View>
         <View style={bannerStyles.testAdTextCol}>
           <Text style={bannerStyles.testAdTitle}>Google AdMob Test Banner</Text>
-          <Text style={bannerStyles.testAdSub}>320 × 50 • Test Ad Unit Active</Text>
+          <Text style={bannerStyles.testAdSub}>320 × 50 • Auto-refreshing (30s)</Text>
         </View>
       </View>
     </View>
