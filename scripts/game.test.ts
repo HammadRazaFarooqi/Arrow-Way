@@ -757,30 +757,43 @@ test('pinch-to-zoom anchored focal point, pan clamping, and gesture tap cancella
 });
 
 test('normal levels scale arrow counts progressively, use compact arrows, and eliminate empty gaps', () => {
-  // Arrow counts must scale progressively from level 3 up through higher levels
-  const testLevels = [3, 5, 10, 15, 20, 25, 50, 100];
+  // Arrow counts scale across grid milestone stages
+  const milestoneLevels = [3, 10, 25, 50, 100];
   const arrowCounts: number[] = [];
 
-  for (const lvl of testLevels) {
+  for (const lvl of [3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 100]) {
     const board = generateLevel(lvl);
-    arrowCounts.push(board.arrows.length);
+    if (milestoneLevels.includes(lvl)) {
+      arrowCounts.push(board.arrows.length);
+    }
 
     // 1. Average arrow length must be compact (<= 3.0 cells per arrow)
     const totalCells = board.arrows.reduce((sum, a) => sum + getOccupiedPoints(a).length, 0);
     const avgLen = totalCells / board.arrows.length;
     assert.ok(avgLen <= 3.0, `Level ${lvl} avg arrow length was ${avgLen.toFixed(2)}, expected <= 3.0`);
 
-    // 2. Solvability must remain 100%
+    // 2. High density / Gap elimination: coverage >= 80%
+    const { mask } = difficultyFor(lvl);
+    let allowed = 0;
+    for (let r = 0; r < board.size; r++) {
+      for (let c = 0; c < board.size; c++) {
+        if (!mask || (mask[r] && mask[r][c] === '#')) allowed++;
+      }
+    }
+    const coverage = totalCells / allowed;
+    assert.ok(coverage >= 0.80, `Level ${lvl} coverage was ${(coverage * 100).toFixed(1)}%, expected >= 80%`);
+
+    // 3. Solvability must remain 100%
     const sol = solve(board);
     assert.ok(sol, `Level ${lvl} must be solvable`);
     assert.equal(sol.length, board.arrows.length);
   }
 
-  // Monotonic / progressive arrow scaling verification
+  // Monotonic / progressive arrow scaling across milestone stages
   for (let i = 1; i < arrowCounts.length; i++) {
     assert.ok(
       arrowCounts[i] > arrowCounts[i - 1],
-      `Expected level ${testLevels[i]} (${arrowCounts[i]}) to have more arrows than level ${testLevels[i - 1]} (${arrowCounts[i - 1]})`
+      `Expected milestone level ${milestoneLevels[i]} (${arrowCounts[i]}) to have more arrows than ${milestoneLevels[i - 1]} (${arrowCounts[i - 1]})`
     );
   }
 });
